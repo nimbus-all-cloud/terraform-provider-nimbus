@@ -1,0 +1,28 @@
+{
+  "name": "provider",
+  "$schema": "node_modules/nx/schemas/project-schema.json",
+  "projectType": "application",
+  "sourceRoot": "apps/provider",
+  "targets": {
+    "build": {
+      "command": "go build ./...",
+      "options": { "cwd": "apps/provider" },
+      "cache": true
+    },
+    "test": {
+      "command": "go test ./...",
+      "options": { "cwd": "apps/provider" },
+      "cache": true
+    },
+    "vet": {
+      "command": "go vet ./...",
+      "options": { "cwd": "apps/provider" },
+      "cache": true
+    },
+    "fmt:check": {
+      "command": "test -z \"$(gofmt -l .)\"",
+      "options": { "cwd": "apps/provider" },
+      "cache": true
+    }
+  }
+}
