@@ -4,7 +4,7 @@ VERSION      ?= $(shell git describe --tags --always --dirty 2>/dev/null || echo
 INSTALL_DIR  ?= $(HOME)/terraform-dev
 MIRROR_DIR   ?= $(HOME)/terraform-mirror/github.com/nimbus-all-cloud/provider/$(VERSION)/$(shell go env GOOS)_$(shell go env GOARCH)
 
-.PHONY: help build test vet fmt-check install mirror verify clean
+.PHONY: help setup build test vet fmt-check install mirror nx-verify verify clean
 
 help:
 	@echo "terraform-provider-nimbus targets:"
@@ -16,6 +16,9 @@ help:
 	@echo "  mirror     Install binary to local Terraform filesystem mirror"
 	@echo "  verify     Run fmt-check, vet, test, and build"
 	@echo "  clean      Remove built binary"
+
+setup:
+	npm ci --no-audit --no-fund
 
 build:
 	go build -trimpath -ldflags="-s -w" -o terraform-provider-nimbus .
@@ -36,6 +39,9 @@ install: build
 mirror: build
 	mkdir -p "$(MIRROR_DIR)"
 	cp terraform-provider-nimbus "$(MIRROR_DIR)/terraform-provider-nimbus"
+
+nx-verify:
+	npx nx run provider:verify
 
 verify:
 	@bash scripts/verify.sh
